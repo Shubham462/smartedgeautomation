@@ -1,4 +1,5 @@
 import React from 'react';
+import FeaturedInvoiceSection from '../components/sections/FeaturedInvoiceSection';
 import Hero from '../components/sections/Hero';
 import Services from '../components/sections/Services';
 import WhyChooseUs from '../components/sections/WhyChooseUs';
@@ -9,6 +10,7 @@ import CTA from '../components/sections/CTA';
 const HomePage = () => {
   return (
     <div>
+      <FeaturedInvoiceSection />
       <Hero />
       <Services />
       <WhyChooseUs />
