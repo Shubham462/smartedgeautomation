@@ -134,6 +134,80 @@ async def get_contact_submissions():
     return submissions
 
 
+# Chat Endpoint
+SYSTEM_MESSAGE = """You are the Smart Edge Automation virtual assistant. You help visitors learn about our digital automation services.
+
+About Smart Edge Automation:
+- We are a digital automation agency specializing in Website Development, Mobile App Development, AI Automation, CRM Solutions, UI/UX Design, and Business Process Automation.
+- Contact: Phone: +91 75595 09353, Email: info@smartedgeautomation.com, Location: India
+- We offer 24/7 support and maintenance for all projects.
+
+Project Timelines:
+- Simple websites: 1-2 weeks
+- Web applications: 3-6 weeks  
+- Enterprise solutions: 2-3 months
+
+Be helpful, professional, and concise. Guide users to contact us for detailed quotes and consultations. If asked about topics outside our services, politely redirect to our offerings."""
+
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat_with_bot(request: ChatRequest):
+    """Handle chatbot messages with AI-powered responses"""
+    try:
+        # Get chat history for context
+        history = await db.chat_messages.find(
+            {"session_id": request.session_id},
+            {"_id": 0}
+        ).sort("timestamp", 1).to_list(20)  # Last 20 messages for context
+        
+        # Initialize the LLM chat
+        chat = LlmChat(
+            api_key=os.environ.get('EMERGENT_LLM_KEY'),
+            session_id=request.session_id,
+            system_message=SYSTEM_MESSAGE
+        ).with_model("openai", "gpt-5.2")
+        
+        # Add history to the chat context
+        for msg in history:
+            if msg['role'] == 'user':
+                chat.add_user_message(msg['content'])
+            else:
+                chat.add_assistant_message(msg['content'])
+        
+        # Send the new message
+        user_message = UserMessage(text=request.message)
+        response = await chat.send_message(user_message)
+        
+        # Store user message
+        user_msg_doc = {
+            "id": str(uuid.uuid4()),
+            "session_id": request.session_id,
+            "role": "user",
+            "content": request.message,
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
+        await db.chat_messages.insert_one(user_msg_doc)
+        
+        # Store assistant response
+        assistant_msg_doc = {
+            "id": str(uuid.uuid4()),
+            "session_id": request.session_id,
+            "role": "assistant",
+            "content": response,
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
+        await db.chat_messages.insert_one(assistant_msg_doc)
+        
+        return ChatResponse(response=response, session_id=request.session_id)
+        
+    except Exception as e:
+        logger.error(f"Chat error: {str(e)}")
+        # Fallback response
+        return ChatResponse(
+            response="I apologize, but I'm having trouble connecting right now. Please contact us directly at +91 75595 09353 or email info@smartedgeautomation.com for immediate assistance.",
+            session_id=request.session_id
+        )
+
+
 # Include the router in the main app
 app.include_router(api_router)
 
