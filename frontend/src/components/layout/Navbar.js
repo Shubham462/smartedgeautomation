@@ -54,20 +54,24 @@ const Navbar = () => {
               />
             </Link>
 
-            <div className="hidden md:flex items-center justify-center space-x-16 flex-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`font-medium transition-colors duration-200 whitespace-nowrap ${
-                    isActive(link.href)
-                      ? 'text-cyan-400'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                  data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
-                >
-                  {link.name}
-                </Link>
+            <div className="hidden md:flex items-center justify-center gap-10 flex-1">
+              {navLinks.map((link, index) => (
+                <React.Fragment key={link.name}>
+                  <Link
+                    to={link.href}
+                    className={`px-4 font-medium transition-colors duration-200 whitespace-nowrap ${
+                      isActive(link.href)
+                        ? 'text-cyan-400'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                    data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {link.name}
+                  </Link>
+                  {index < navLinks.length - 1 && (
+                    <span className="text-slate-700">|</span>
+                  )}
+                </React.Fragment>
               ))}
             </div>
             
