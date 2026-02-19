@@ -80,6 +80,11 @@ html {
   scroll-behavior: smooth;
 }
 
+#emergent-badge {
+  display: none !important;
+  visibility: hidden !important;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
