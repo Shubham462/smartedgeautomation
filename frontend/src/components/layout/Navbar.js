@@ -40,43 +40,42 @@ const Navbar = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <motion.a
-              href="#hero"
-              onClick={(e) => scrollToSection(e, '#hero')}
+          <div className=\"flex justify-between items-center h-20\">
+            <Link
+              to="/"
               className="flex items-center"
-              whileHover={{ scale: 1.05 }}
               data-testid="navbar-logo"
             >
-              <img 
+              <motion.img 
+                whileHover={{ scale: 1.05 }}
                 src="https://customer-assets.emergentagent.com/job_edge-innovate/artifacts/wap7u14g_Smart_edge__1_-removebg-preview.png" 
                 alt="Smart Edge Automation" 
                 className="h-12 w-auto"
               />
-            </motion.a>
+            </Link>
 
             <div className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-slate-300 hover:text-white transition-colors duration-200 font-medium"
-                  data-testid={`nav-link-${link.name.toLowerCase()}`}
+                  to={link.href}
+                  className={`font-medium transition-colors duration-200 ${
+                    isActive(link.href)
+                      ? 'text-cyan-400'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                  data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <motion.a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, '#contact')}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <Link
+                to="/contact"
                 className="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-200"
                 data-testid="nav-cta-button"
               >
                 Get Started
-              </motion.a>
+              </Link>
             </div>
 
             <button
