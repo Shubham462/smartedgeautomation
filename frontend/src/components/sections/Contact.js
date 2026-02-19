@@ -48,7 +48,7 @@ const Contact = () => {
   };
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/1234567890?text=Hi! I would like to know more about your services.', '_blank');
+    window.open('https://wa.me/917559509353?text=Hi! I would like to know more about your services.', '_blank');
   };
 
   const serviceOptions = [
