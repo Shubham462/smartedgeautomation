@@ -43,7 +43,7 @@ const Navbar = () => {
           <div className="flex justify-between items-center h-20">
             <Link
               to="/"
-              className="flex items-center"
+              className="flex items-center flex-shrink-0"
               data-testid="navbar-logo"
             >
               <motion.img 
