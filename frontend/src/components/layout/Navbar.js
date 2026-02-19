@@ -19,16 +19,6 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { 
-      name: 'Invoicing Tool', 
-      href: '/invoice-tool',
-      dropdown: [
-        { name: 'Overview', href: '/invoice-tool' },
-        { name: 'Features', href: '/invoice-tool/features' },
-        { name: 'Pricing', href: '/invoice-tool/pricing' },
-        { name: 'Login', href: '/invoice-tool/login' }
-      ]
-    },
     { name: 'Services', href: '/services' },
     { name: 'About Us', href: '/about' },
     { name: 'Our Team', href: '/team' },
