@@ -64,13 +64,13 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-slate-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
                     data-testid={`footer-link-${link.name.toLowerCase().replace(' ', '-')}`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
