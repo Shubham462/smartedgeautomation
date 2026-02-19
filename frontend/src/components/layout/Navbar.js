@@ -54,7 +54,7 @@ const Navbar = () => {
               />
             </Link>
 
-            <div className="hidden md:flex items-center justify-center space-x-12 flex-1">
+            <div className="hidden md:flex items-center justify-center space-x-16 flex-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
