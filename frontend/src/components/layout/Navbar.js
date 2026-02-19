@@ -54,7 +54,7 @@ const Navbar = () => {
               />
             </Link>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center justify-center space-x-8 flex-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -69,6 +69,9 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
+            </div>
+            
+            <div className="hidden md:block">
               <Link
                 to="/contact"
                 className="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-200"
