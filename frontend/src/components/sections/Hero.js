@@ -49,10 +49,11 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight font-['Outfit']"
+            className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight font-['Outfit']"
           >
+            <span className="block text-white mb-2">Automate. Innovate.</span>
             <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Automate. Innovate. Elevate Your Business.
+              Elevate Your Business.
             </span>
           </motion.h1>
 
