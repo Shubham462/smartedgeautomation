@@ -96,13 +96,13 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-3 text-slate-400 text-sm">
                 <Phone size={18} className="mt-0.5 flex-shrink-0 text-cyan-400" />
-                <a href="tel:+1234567890" className="hover:text-cyan-400 transition-colors">
-                  +1 (234) 567-890
+                <a href="tel:+917559509353" className="hover:text-cyan-400 transition-colors">
+                  +91 75595 09353
                 </a>
               </li>
               <li className="flex items-start space-x-3 text-slate-400 text-sm">
                 <MapPin size={18} className="mt-0.5 flex-shrink-0 text-cyan-400" />
-                <span>United States</span>
+                <span>India</span>
               </li>
             </ul>
           </div>
