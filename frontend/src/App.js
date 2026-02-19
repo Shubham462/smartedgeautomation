@@ -3,6 +3,7 @@ import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import ChatBot from './components/ChatBot';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -29,6 +30,7 @@ function App() {
             <Route path="/thank-you" element={<ThankYouPage />} />
           </Routes>
         </main>
+        <ChatBot />
         <Footer />
       </BrowserRouter>
     </div>
