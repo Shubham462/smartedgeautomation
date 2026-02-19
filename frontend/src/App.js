@@ -1,31 +1,38 @@
 import React from 'react';
 import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import TopBar from './components/layout/TopBar';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import Hero from './components/sections/Hero';
-import Services from './components/sections/Services';
-import WhyChooseUs from './components/sections/WhyChooseUs';
-import Portfolio from './components/sections/Portfolio';
-import About from './components/sections/About';
-import Testimonials from './components/sections/Testimonials';
-import CTA from './components/sections/CTA';
-import Contact from './components/sections/Contact';
+import HomePage from './pages/HomePage';
+import ServicesPage from './pages/ServicesPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import AboutPage from './pages/AboutPage';
+import OurTeamPage from './pages/OurTeamPage';
+import BlogPage from './pages/BlogPage';
+import ContactPage from './pages/ContactPage';
+import ThankYouPage from './pages/ThankYouPage';
 
 function App() {
   return (
     <div className="App">
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <WhyChooseUs />
-        <Portfolio />
-        <About />
-        <Testimonials />
-        <CTA />
-        <Contact />
-      </main>
-      <Footer />
+      <BrowserRouter>
+        <TopBar />
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/team" element={<OurTeamPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/thank-you" element={<ThankYouPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </BrowserRouter>
     </div>
   );
 }
