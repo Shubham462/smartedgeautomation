@@ -1,7 +1,6 @@
 import React from 'react';
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import TopBar from './components/layout/TopBar';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
@@ -17,7 +16,6 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <TopBar />
         <Navbar />
         <main>
           <Routes>
