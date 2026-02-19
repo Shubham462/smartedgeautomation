@@ -115,8 +115,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold mb-1">Phone</h4>
-                  <a href="tel:+1234567890" className="text-slate-400 hover:text-cyan-400 transition-colors">
-                    +1 (234) 567-890
+                  <a href="tel:+917559509353" className="text-slate-400 hover:text-cyan-400 transition-colors">
+                    +91 75595 09353
                   </a>
                 </div>
               </div>
@@ -127,7 +127,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold mb-1">Location</h4>
-                  <p className="text-slate-400">United States</p>
+                  <p className="text-slate-400">India</p>
                 </div>
               </div>
             </div>
