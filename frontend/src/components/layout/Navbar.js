@@ -54,12 +54,12 @@ const Navbar = () => {
               />
             </Link>
 
-            <div className="hidden md:flex items-center justify-center space-x-8 flex-1">
+            <div className="hidden md:flex items-center justify-center space-x-12 flex-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`font-medium transition-colors duration-200 ${
+                  className={`font-medium transition-colors duration-200 whitespace-nowrap ${
                     isActive(link.href)
                       ? 'text-cyan-400'
                       : 'text-slate-300 hover:text-white'
