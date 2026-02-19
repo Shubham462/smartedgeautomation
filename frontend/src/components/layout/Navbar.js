@@ -106,24 +106,28 @@ const Navbar = () => {
             <div className="absolute right-0 top-0 bottom-0 w-64 bg-slate-900 border-l border-slate-700 shadow-2xl">
               <div className="flex flex-col space-y-6 p-8 pt-24">
                 {navLinks.map((link) => (
-                  <a
+                  <Link
                     key={link.name}
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className="text-slate-300 hover:text-white transition-colors duration-200 text-lg font-medium"
-                    data-testid={`mobile-nav-link-${link.name.toLowerCase()}`}
+                    to={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`text-lg font-medium transition-colors duration-200 ${
+                      isActive(link.href)
+                        ? 'text-cyan-400'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                    data-testid={`mobile-nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 ))}
-                <a
-                  href="#contact"
-                  onClick={(e) => scrollToSection(e, '#contact')}
+                <Link
+                  to="/contact"
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold text-center hover:shadow-lg hover:shadow-blue-500/50 transition-all duration-200"
                   data-testid="mobile-nav-cta-button"
                 >
                   Get Started
-                </a>
+                </Link>
               </div>
             </div>
           </motion.div>
