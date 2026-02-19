@@ -85,6 +85,15 @@ html {
   visibility: hidden !important;
 }
 
+/* Block external ads */
+iframe[src*="billdu"],
+div[id*="billdu"],
+div[class*="billdu"],
+a[href*="billdu"] {
+  display: none !important;
+  visibility: hidden !important;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
