@@ -57,6 +57,25 @@ class ContactSubmissionCreate(BaseModel):
     message: str
 
 
+# Chat Models
+class ChatMessage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    session_id: str
+    role: str  # 'user' or 'assistant'
+    content: str
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class ChatRequest(BaseModel):
+    session_id: str
+    message: str
+
+class ChatResponse(BaseModel):
+    response: str
+    session_id: str
+
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
