@@ -67,18 +67,61 @@ const Navbar = () => {
 
             <div className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`font-medium transition-colors duration-200 ${
-                    isActive(link.href)
-                      ? 'text-cyan-400'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                  data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
-                >
-                  {link.name}
-                </Link>
+                <div key={link.name} className="relative group">
+                  {link.dropdown ? (
+                    <>
+                      <button
+                        onMouseEnter={() => setOpenDropdown(link.name)}
+                        onMouseLeave={() => setOpenDropdown(null)}
+                        className={`flex items-center space-x-1 font-medium transition-colors duration-200 ${
+                          isActive(link.href)
+                            ? 'text-cyan-400'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                        data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
+                      >
+                        <span>{link.name}</span>
+                        <ChevronDown size={16} />
+                      </button>
+                      
+                      <AnimatePresence>
+                        {openDropdown === link.name && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 10 }}
+                            transition={{ duration: 0.2 }}
+                            onMouseEnter={() => setOpenDropdown(link.name)}
+                            onMouseLeave={() => setOpenDropdown(null)}
+                            className=\"absolute top-full left-0 mt-2 w-48 backdrop-blur-xl bg-slate-900/95 border border-slate-700/50 rounded-xl shadow-2xl py-2\"
+                          >
+                            {link.dropdown.map((item, index) => (
+                              <Link
+                                key={index}
+                                to={item.href}
+                                className=\"block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors\"
+                              >
+                                {item.name}
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className={`font-medium transition-colors duration-200 ${
+                        isActive(link.href)
+                          ? 'text-cyan-400'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                      data-testid={`nav-link-${link.name.toLowerCase().replace(' ', '-')}`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
+                </div>
               ))}
               <Link
                 to="/contact"
