@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { MessageCircle, X, Send, Minimize2 } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { MessageCircle, X, Send, Minimize2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +14,9 @@ const ChatBot = () => {
     }
   ]);
   const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  const messagesEndRef = useRef(null);
 
   const quickQuestions = [
     'What services do you offer?',
@@ -20,42 +25,41 @@ const ChatBot = () => {
     'Do you provide support?'
   ];
 
-  const getResponse = (userMessage) => {
-    const message = userMessage.toLowerCase();
-    
-    if (message.includes('service') || message.includes('offer')) {
-      return 'We offer comprehensive digital solutions including:\n\n• Website Development\n• Mobile App Development\n• AI Automation\n• CRM Solutions\n• UI/UX Design\n• Business Process Automation\n\nWould you like to know more about any specific service?';
-    }
-    
-    if (message.includes('cost') || message.includes('price') || message.includes('pricing')) {
-      return 'Our pricing varies based on project scope and requirements. We offer competitive rates and flexible payment options. Would you like to schedule a free consultation to discuss your project?';
-    }
-    
-    if (message.includes('time') || message.includes('long') || message.includes('duration')) {
-      return 'Project timelines vary depending on complexity:\n\n• Simple websites: 1-2 weeks\n• Web applications: 3-6 weeks\n• Enterprise solutions: 2-3 months\n\nWe always deliver on schedule! Contact us for a detailed timeline estimate.';
-    }
-    
-    if (message.includes('support') || message.includes('maintenance')) {
-      return 'Yes! We provide 24/7 support and maintenance for all our projects. Our team is always ready to help you with any issues or updates.';
-    }
-    
-    if (message.includes('contact') || message.includes('phone') || message.includes('email')) {
-      return '📞 Phone: +91 75595 09353\n📧 Email: info@smartedgeautomation.com\n📍 Location: India\n\nFeel free to reach out anytime!';
-    }
-    
-    if (message.includes('ai') || message.includes('automation')) {
-      return 'Our AI & Automation services include:\n\n• AI Chatbots\n• Process Automation\n• Machine Learning Models\n• Workflow Automation\n• Data Analysis\n\nWe help businesses save time and increase efficiency!';
-    }
-    
-    if (message.includes('thank') || message.includes('thanks')) {
-      return 'You\'re welcome! 😊 Is there anything else I can help you with?';
-    }
-    
-    return 'Thank you for your message! For detailed information about this, please contact us at +91 75595 09353 or email info@smartedgeautomation.com. You can also click "Get Started" to schedule a free consultation!';
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleSend = () => {
-    if (!inputText.trim()) return;
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const sendMessageToAI = async (userMessage) => {
+    try {
+      const response = await fetch(`${API_URL}/api/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          session_id: sessionId,
+          message: userMessage
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to get response');
+      }
+
+      const data = await response.json();
+      return data.response;
+    } catch (error) {
+      console.error('Chat error:', error);
+      return "I apologize, but I'm having trouble connecting right now. Please contact us directly at +91 75595 09353 or email info@smartedgeautomation.com for immediate assistance.";
+    }
+  };
+
+  const handleSend = async () => {
+    if (!inputText.trim() || isLoading) return;
 
     const userMessage = {
       type: 'user',
@@ -63,36 +67,43 @@ const ChatBot = () => {
       timestamp: new Date()
     };
 
-    setMessages([...messages, userMessage]);
+    setMessages(prev => [...prev, userMessage]);
+    const messageText = inputText;
     setInputText('');
+    setIsLoading(true);
 
-    setTimeout(() => {
-      const botResponse = {
-        type: 'bot',
-        text: getResponse(inputText),
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, botResponse]);
-    }, 1000);
+    const aiResponse = await sendMessageToAI(messageText);
+
+    const botResponse = {
+      type: 'bot',
+      text: aiResponse,
+      timestamp: new Date()
+    };
+    setMessages(prev => [...prev, botResponse]);
+    setIsLoading(false);
   };
 
-  const handleQuickQuestion = (question) => {
+  const handleQuickQuestion = async (question) => {
+    if (isLoading) return;
+
     const userMessage = {
       type: 'user',
       text: question,
       timestamp: new Date()
     };
 
-    setMessages([...messages, userMessage]);
+    setMessages(prev => [...prev, userMessage]);
+    setIsLoading(true);
 
-    setTimeout(() => {
-      const botResponse = {
-        type: 'bot',
-        text: getResponse(question),
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, botResponse]);
-    }, 1000);
+    const aiResponse = await sendMessageToAI(question);
+
+    const botResponse = {
+      type: 'bot',
+      text: aiResponse,
+      timestamp: new Date()
+    };
+    setMessages(prev => [...prev, botResponse]);
+    setIsLoading(false);
   };
 
   return (
@@ -115,7 +126,9 @@ const ChatBot = () => {
                 </div>
                 <div>
                   <h3 className="text-white font-semibold">Smart Edge Bot</h3>
-                  <p className="text-blue-100 text-xs">Online • Ready to help</p>
+                  <p className="text-blue-100 text-xs">
+                    {isLoading ? 'Typing...' : 'Online • Ready to help'}
+                  </p>
                 </div>
               </div>
               <button
@@ -145,10 +158,21 @@ const ChatBot = () => {
                   </div>
                 </div>
               ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-white text-gray-800 shadow-sm border border-gray-200 rounded-2xl px-4 py-3">
+                    <div className="flex items-center space-x-2">
+                      <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                      <span className="text-sm text-gray-500">Thinking...</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
             </div>
 
             {/* Quick Questions */}
-            {messages.length === 1 && (
+            {messages.length === 1 && !isLoading && (
               <div className="px-4 py-2 bg-gray-50 border-t border-gray-200">
                 <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
                 <div className="flex flex-wrap gap-2">
@@ -157,6 +181,7 @@ const ChatBot = () => {
                       key={index}
                       onClick={() => handleQuickQuestion(question)}
                       className="text-xs px-3 py-1.5 bg-white border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors"
+                      data-testid={`quick-question-${index}`}
                     >
                       {question}
                     </button>
@@ -174,15 +199,17 @@ const ChatBot = () => {
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Type your message..."
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-blue-600 text-sm"
+                  disabled={isLoading}
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-blue-600 text-sm disabled:bg-gray-100"
                   data-testid="chatbot-input"
                 />
                 <button
                   onClick={handleSend}
-                  className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full p-2 hover:shadow-lg transition-all"
+                  disabled={isLoading || !inputText.trim()}
+                  className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full p-2 hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="chatbot-send"
                 >
-                  <Send size={20} />
+                  {isLoading ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} />}
                 </button>
               </div>
             </div>
