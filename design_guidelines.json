@@ -1,0 +1,162 @@
+{
+  "design_system": {
+    "brand_name": "Smart Edge Automation",
+    "theme": "dark",
+    "emotional_archetype": "The Performance Pro (Elite Technical + Trust)",
+    "description": "A high-end, futuristic automation agency. Dark, sleek, efficient. The design should feel like a 'Command Center' for business growth. Uses deep blues and electric accents to signify power and precision.",
+    
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#3B82F6",
+          "hover": "#2563EB",
+          "active": "#1D4ED8",
+          "foreground": "#FFFFFF"
+        },
+        "background": {
+          "DEFAULT": "#0B1120",
+          "paper": "#0F172A",
+          "darker": "#020617"
+        },
+        "accent": {
+          "DEFAULT": "#06B6D4",
+          "glow": "rgba(6, 182, 212, 0.5)",
+          "secondary": "#6366f1"
+        },
+        "neutral": {
+          "50": "#F8FAFC",
+          "100": "#F1F5F9",
+          "200": "#E2E8F0",
+          "300": "#CBD5E1",
+          "400": "#94A3B8",
+          "500": "#64748B",
+          "600": "#475569",
+          "700": "#334155",
+          "800": "#1E293B",
+          "900": "#0F172A"
+        },
+        "status": {
+          "success": "#10B981",
+          "error": "#EF4444",
+          "warning": "#F59E0B"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, #0B1120 0%, #0F172A 100%)",
+        "primary": "linear-gradient(to right, #3B82F6, #06B6D4)",
+        "card-glow": "radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%)",
+        "text-gradient": "linear-gradient(to right, #60A5FA, #22D3EE)"
+      }
+    },
+
+    "typography": {
+      "font_family": {
+        "heading": "\"Outfit\", \"Manrope\", sans-serif",
+        "body": "\"Inter\", \"DM Sans\", sans-serif",
+        "mono": "\"JetBrains Mono\", monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+        "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body-lg": "text-lg md:text-xl leading-relaxed",
+        "body": "text-base leading-relaxed text-slate-300",
+        "caption": "text-sm text-slate-400 uppercase tracking-widest"
+      }
+    },
+
+    "spacing": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "section_padding": "py-20 md:py-32",
+      "element_gap": "gap-8"
+    },
+
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-xl bg-slate-900/40 border border-slate-700/50 shadow-2xl",
+      "borders": "border border-slate-800",
+      "shadows": {
+        "card": "shadow-[0_8px_30px_rgb(0,0,0,0.12)]",
+        "glow": "0 0 20px rgba(59, 130, 246, 0.5)"
+      },
+      "radius": "rounded-2xl"
+    }
+  },
+
+  "layout_strategies": {
+    "grid_system": "Use 'Bento Grid' for features/services. Mix 1x1 squares with 2x1 tall or wide cards for asymmetry.",
+    "alignment": "Left-align text for readability, Center-align Hero CTA for impact.",
+    "negative_space": "Generous padding (py-24) between sections to create a premium feel."
+  },
+
+  "components_map": {
+    "Hero": {
+      "path": "src/components/sections/Hero.js",
+      "style": "Full-height, dark gradient bg, 'Tracing Beam' effect, large typography, dual CTA.",
+      "content": "Headline: 'Automate. Innovate. Elevate.' Subtext: 'Smart Edge Automation transforms businesses with AI-driven workflows and premium digital solutions.'",
+      "image_url": "https://images.unsplash.com/photo-1759661881353-5b9cc55e1cf4"
+    },
+    "Services": {
+      "path": "src/components/sections/Services.js",
+      "style": "Bento Grid layout. Cards with glassmorphism, hover glow effects. Icons: Lucide-react.",
+      "content": "Cards: Web Dev, Mobile Apps, AI Automation, CRM Solutions."
+    },
+    "Portfolio": {
+      "path": "src/components/sections/Portfolio.js",
+      "style": "Asymmetric gallery or Carousel. 'Laptop on desk' mockups.",
+      "image_urls": [
+        "https://images.unsplash.com/photo-1542725783-079749686aaa",
+        "https://images.unsplash.com/photo-1668713239048-0746aac1fec1",
+        "https://images.pexels.com/photos/16770313/pexels-photo-16770313.jpeg"
+      ]
+    },
+    "WhyChooseUs": {
+      "path": "src/components/sections/WhyChooseUs.js",
+      "style": "Feature list with icons, side-by-side with an abstract tech image.",
+      "image_url": "https://images.pexels.com/photos/28428592/pexels-photo-28428592.jpeg"
+    },
+    "Testimonials": {
+      "path": "src/components/sections/Testimonials.js",
+      "style": "Infinite Marquee or Grid of cards. Professional headshots.",
+      "data": [
+        { "name": "Dr. Sarah Mitchell", "role": "Clinic Director", "image": "https://images.pexels.com/photos/33871730/pexels-photo-33871730.jpeg", "text": "Smart Edge transformed our patient booking system completely." },
+        { "name": "James Carter", "role": "Legal Consultant", "image": "https://images.unsplash.com/photo-1762522927402-f390672558d8", "text": "Professional, fast, and technically brilliant. Highly recommended." },
+        { "name": "Michael Chen", "role": "SaaS Founder", "image": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a", "text": "Their automation tools saved us 20 hours a week." }
+      ]
+    },
+    "Contact": {
+      "path": "src/components/sections/Contact.js",
+      "style": "Two-column: Left info, Right form. Backend integration required.",
+      "features": ["WhatsApp Button", "Form (Name, Email, Service, Message)"]
+    },
+    "Footer": {
+      "path": "src/components/layout/Footer.js",
+      "style": "Large footer, links columns, social icons, newsletter signup."
+    },
+    "Navbar": {
+      "path": "src/components/layout/Navbar.js",
+      "style": "Floating glass navbar (sticky). Logo left, Links center/right, 'Get Started' button."
+    }
+  },
+
+  "technical_instructions": {
+    "framework": "React",
+    "styling": "Tailwind CSS",
+    "icons": "lucide-react",
+    "animations": "framer-motion (for scroll reveals, hover effects)",
+    "forms": "react-hook-form + axios (post to FastAPI)",
+    "utils": "clsx, tailwind-merge",
+    "accessibility": "Ensure contrast ratios (Blue on Dark needs care). Use aria-labels.",
+    "responsive": "Mobile-first. Stack grids on sm, expand on md/lg."
+  },
+
+  "universal_guidelines": [
+    "Do NOT use 'transition: all'. Animate specific properties.",
+    "Do NOT use gradients for dark backgrounds; use solid dark colors + noise or subtle radial glows.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Use 'Outfit' font for headings to give a modern tech feel.",
+    "Primary button: Blue gradient bg, white text, hover lift.",
+    "Secondary button: Transparent bg, white border, hover bg-white/10.",
+    "Section Padding: py-24. Do not cram content.",
+    "Cards must have internal padding (p-8) to prevent text hitting borders."
+  ]
+}
