@@ -99,7 +99,7 @@ const Navbar = () => {
                               <Link
                                 key={index}
                                 to={item.href}
-                                className=\"block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors\"
+                                className="block px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors"
                               >
                                 {item.name}
                               </Link>
