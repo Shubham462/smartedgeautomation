@@ -32,13 +32,12 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center">
-                <span className="text-white font-bold text-xl">SE</span>
-              </div>
-              <span className="text-xl font-bold text-white font-['Outfit']">
-                Smart Edge
-              </span>
+            <div className="mb-6">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_edge-innovate/artifacts/wap7u14g_Smart_edge__1_-removebg-preview.png" 
+                alt="Smart Edge Automation" 
+                className="h-16 w-auto"
+              />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
               Empowering businesses with cutting-edge automation and digital solutions.
