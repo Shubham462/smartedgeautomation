@@ -16,11 +16,11 @@ const TopBar = () => {
               <span>+91 75595 09353</span>
             </a>
             <a 
-              href="mailto:info@smartedgeautomation.com" 
+              href="mailto:info@smartedgeautomation360.com" 
               className="hidden md:flex items-center space-x-2 text-slate-300 hover:text-cyan-400 transition-colors"
             >
               <Mail size={14} />
-              <span>info@smartedgeautomation.com</span>
+              <span>info@smartedgeautomation360.com</span>
             </a>
           </div>
           <div className="text-slate-400 text-xs">

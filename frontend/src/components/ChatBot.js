@@ -54,7 +54,7 @@ const ChatBot = () => {
       return data.response;
     } catch (error) {
       console.error('Chat error:', error);
-      return "I apologize, but I'm having trouble connecting right now. Please contact us directly at +91 75595 09353 or email info@smartedgeautomation.com for immediate assistance.";
+      return "I apologize, but I'm having trouble connecting right now. Please contact us directly at +91 75595 09353 or email info@smartedgeautomation360.com for immediate assistance.";
     }
   };
 

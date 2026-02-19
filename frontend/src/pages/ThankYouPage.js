@@ -95,11 +95,11 @@ const ThankYouPage = () => {
               </a>
               <span className="hidden sm:block text-slate-600">|</span>
               <a
-                href="mailto:info@smartedgeautomation.com"
+                href="mailto:info@smartedgeautomation360.com"
                 className="flex items-center space-x-2 text-cyan-400 hover:text-cyan-300 transition-colors"
               >
                 <Mail size={18} />
-                <span>info@smartedgeautomation.com</span>
+                <span>info@smartedgeautomation360.com</span>
               </a>
             </div>
           </div>

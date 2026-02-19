@@ -103,8 +103,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold mb-1">Email</h4>
-                  <a href="mailto:info@smartedgeautomation.com" className="text-slate-400 hover:text-cyan-400 transition-colors">
-                    info@smartedgeautomation.com
+                  <a href="mailto:info@smartedgeautomation360.com" className="text-slate-400 hover:text-cyan-400 transition-colors">
+                    info@smartedgeautomation360.com
                   </a>
                 </div>
               </div>

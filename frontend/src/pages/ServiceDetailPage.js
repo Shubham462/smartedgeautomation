@@ -469,13 +469,13 @@ const ServiceDetailPage = () => {
                     <div className="font-semibold">+91 75595 09353</div>
                   </div>
                 </a>
-                <a href="mailto:info@smartedgeautomation.com" className="flex items-center text-slate-300 hover:text-white transition-colors">
+                <a href="mailto:info@smartedgeautomation360.com" className="flex items-center text-slate-300 hover:text-white transition-colors">
                   <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${service.gradient} flex items-center justify-center mr-4`}>
                     <Mail className="text-white" size={20} />
                   </div>
                   <div>
                     <div className="text-sm text-slate-400">Email us</div>
-                    <div className="font-semibold">info@smartedgeautomation.com</div>
+                    <div className="font-semibold">info@smartedgeautomation360.com</div>
                   </div>
                 </a>
               </div>

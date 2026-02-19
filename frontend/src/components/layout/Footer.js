@@ -92,8 +92,8 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start space-x-3 text-slate-400 text-sm">
                 <Mail size={18} className="mt-0.5 flex-shrink-0 text-cyan-400" />
-                <a href="mailto:info@smartedgeautomation.com" className="hover:text-cyan-400 transition-colors">
-                  info@smartedgeautomation.com
+                <a href="mailto:info@smartedgeautomation360.com" className="hover:text-cyan-400 transition-colors">
+                  info@smartedgeautomation360.com
                 </a>
               </li>
               <li className="flex items-start space-x-3 text-slate-400 text-sm">
