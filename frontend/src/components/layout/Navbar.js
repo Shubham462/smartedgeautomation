@@ -93,7 +93,7 @@ const Navbar = () => {
                             transition={{ duration: 0.2 }}
                             onMouseEnter={() => setOpenDropdown(link.name)}
                             onMouseLeave={() => setOpenDropdown(null)}
-                            className=\"absolute top-full left-0 mt-2 w-48 backdrop-blur-xl bg-slate-900/95 border border-slate-700/50 rounded-xl shadow-2xl py-2\"
+                            className="absolute top-full left-0 mt-2 w-48 backdrop-blur-xl bg-slate-900/95 border border-slate-700/50 rounded-xl shadow-2xl py-2"
                           >
                             {link.dropdown.map((item, index) => (
                               <Link
