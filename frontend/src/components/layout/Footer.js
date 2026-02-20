@@ -39,7 +39,7 @@ const Footer = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_edge-innovate/artifacts/wap7u14g_Smart_edge__1_-removebg-preview.png" 
                 alt="Smart Edge Automation" 
-                className="h-16 w-auto"
+                className="h-20 w-auto"
               />
             </div>
             <p className="text-slate-400 text-sm leading-relaxed mb-6">
