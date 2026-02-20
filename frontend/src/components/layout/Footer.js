@@ -19,7 +19,8 @@ const Footer = () => {
     { name: 'Mobile Applications', href: '/services/application-development' },
     { name: 'AI Automation', href: '/services/ai-automation' },
     { name: 'CRM Solutions', href: '/services/crm-solutions' },
-    { name: 'UI/UX Design', href: '/services/creative-design' }
+    { name: 'Creative Design', href: '/services/creative-design' },
+    { name: 'Business Automation', href: '/services/business-automation' }
   ];
 
   const socialLinks = [
