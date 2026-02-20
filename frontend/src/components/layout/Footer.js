@@ -80,8 +80,14 @@ const Footer = () => {
             <h3 className="text-white font-semibold text-lg mb-6 font-['Outfit']">Our Services</h3>
             <ul className="space-y-3">
               {services.map((service) => (
-                <li key={service}>
-                  <span className="text-slate-400 text-sm">{service}</span>
+                <li key={service.name}>
+                  <Link
+                    to={service.href}
+                    className="text-slate-400 hover:text-cyan-400 transition-colors duration-200 text-sm"
+                    data-testid={`footer-service-${service.name.toLowerCase().replace(/ /g, '-')}`}
+                  >
+                    {service.name}
+                  </Link>
                 </li>
               ))}
             </ul>
