@@ -50,7 +50,7 @@ const Navbar = () => {
                 whileHover={{ scale: 1.05 }}
                 src="https://customer-assets.emergentagent.com/job_edge-innovate/artifacts/wap7u14g_Smart_edge__1_-removebg-preview.png" 
                 alt="Smart Edge Automation" 
-                className="h-12 w-auto"
+                className="h-16 w-auto"
               />
             </Link>
 
