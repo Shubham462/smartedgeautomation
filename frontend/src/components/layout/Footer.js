@@ -15,11 +15,11 @@ const Footer = () => {
   ];
 
   const services = [
-    'Website Development',
-    'Mobile Applications',
-    'AI Automation',
-    'CRM Solutions',
-    'UI/UX Design'
+    { name: 'Website Development', href: '/services/website-development' },
+    { name: 'Mobile Applications', href: '/services/application-development' },
+    { name: 'AI Automation', href: '/services/ai-automation' },
+    { name: 'CRM Solutions', href: '/services/crm-solutions' },
+    { name: 'UI/UX Design', href: '/services/creative-design' }
   ];
 
   const socialLinks = [
