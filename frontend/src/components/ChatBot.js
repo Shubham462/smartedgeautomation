@@ -200,7 +200,7 @@ const ChatBot = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Type your message..."
                   disabled={isLoading}
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-blue-600 text-sm disabled:bg-gray-100"
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-blue-600 text-sm disabled:bg-gray-100 text-gray-900 bg-white placeholder-gray-500"
                   data-testid="chatbot-input"
                 />
                 <button
